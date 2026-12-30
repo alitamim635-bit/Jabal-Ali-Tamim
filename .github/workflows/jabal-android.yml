@@ -1,5 +1,4 @@
-name: Build Jabal Ali Tamim APK
-# Modified version of Hiddify (GPL-3.0): https://github.com/hiddify/hiddify-app
+name: Build Ali Jabal Tamim APK
 on:
   workflow_dispatch:
 permissions:
@@ -20,16 +19,16 @@ jobs:
         with:
           flutter-version: "3.50.3"
           channel: any
-      - name: Rename app
-        run: |
-          sed -i 's/android:label="Hiddify"/android:label="Jabal Ali Tamim"/g' android/app/src/main/AndroidManifest.xml
-          sed -i 's/applicationId "app.hiddify.com"/applicationId "com.jabalalitamim.app"/' android/app/build.gradle
+      - name: Branding
+        run: bash branding/apply.sh
       - name: Prepare
         run: make android-prepare CHANNEL=prod
       - name: Build
         run: flutter build apk --release --target lib/main_prod.dart --target-platform android-arm,android-arm64
+      - name: Rename APK
+        run: bash branding/apply.sh rename-apk
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "jabal-${{ github.run_number }}" build/app/outputs/flutter-apk/*.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Jabal Ali Tamim ${{ github.run_number }}" --notes "Modified version of Hiddify (GPL-3.0). Source: this repository."
+          gh release create "v${{ github.run_number }}" build/app/outputs/flutter-apk/*.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Ali Jabal Tamim ${{ github.run_number }}" --notes "Modified version of Hiddify (GPL-3.0). Source: this repository."
