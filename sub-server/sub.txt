@@ -1,2 +1,2 @@
-# هر کانفیگ را در یک خط جدا بنویسید (vless، vmess، trojan یا ss)
-# این فایل عمومی است؛ کانفیگ خصوصی در آن نگذارید
+# هر کانفیگ را در یک خط جدا بنویسید؛ این فایل عمومی است
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@79.127.184.101:19999#%40Mehxray
